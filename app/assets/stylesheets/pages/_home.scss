@@ -1,1 +1,361 @@
-// Specific CSS for your home-page
+// Specific CSS for watch list pages
+:root {
+  --watch-bg: #0d1117;
+  --watch-bg-soft: #1a2330;
+  --watch-surface: #121a24;
+  --watch-surface-alt: #1e2b3b;
+  --watch-text: #f8f9fb;
+  --watch-text-soft: #a8b3c3;
+  --watch-accent: #f65e4a;
+  --watch-accent-hover: #ff7a69;
+  --watch-border: rgba(255, 255, 255, 0.12);
+  --watch-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--watch-text);
+  background:
+    radial-gradient(circle at 0% 0%, #29374c 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, #3b1f2f 0%, transparent 35%),
+    var(--watch-bg);
+}
+
+.watch-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.watch-sidebar {
+  position: sticky;
+  top: 24px;
+  height: fit-content;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid var(--watch-border);
+  background: linear-gradient(165deg, #101924 0%, #0e141e 100%);
+  box-shadow: var(--watch-shadow);
+}
+
+.watch-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.watch-sidebar-copy {
+  margin-top: 12px;
+  color: var(--watch-text-soft);
+  line-height: 1.6;
+}
+
+.watch-sidebar-metrics {
+  margin: 20px 0 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.watch-sidebar-metrics > div {
+  padding: 12px 14px;
+  border: 1px solid var(--watch-border);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+}
+
+.metric-label {
+  display: block;
+  color: var(--watch-text-soft);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.metric-value {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.watch-main {
+  min-width: 0;
+}
+
+.watch-header {
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--watch-border);
+  background: linear-gradient(145deg, #1f2a38 0%, #1a2432 100%);
+  box-shadow: var(--watch-shadow);
+  animation: fade-slide 360ms ease;
+}
+
+.watch-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.5vw, 2.6rem);
+}
+
+.watch-header p {
+  margin: 10px 0 0;
+  color: var(--watch-text-soft);
+  max-width: 70ch;
+}
+
+.watch-header-inline {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.watch-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.watch-list-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.watch-list-card {
+  text-decoration: none;
+  color: inherit;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--watch-border);
+  background: linear-gradient(140deg, #202d3c 0%, #1a2432 100%);
+  box-shadow: var(--watch-shadow);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.watch-list-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(246, 94, 74, 0.7);
+}
+
+.watch-list-card-name {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.watch-list-card-count {
+  display: block;
+  margin-top: 8px;
+  color: var(--watch-text-soft);
+}
+
+.movie-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.movie-card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--watch-border);
+  background: linear-gradient(150deg, #1b2634 0%, #121923 100%);
+  box-shadow: var(--watch-shadow);
+}
+
+.movie-poster {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  background-color: #151c27;
+}
+
+.movie-poster-missing {
+  height: 230px;
+  display: grid;
+  place-items: center;
+  color: var(--watch-text-soft);
+  background: linear-gradient(150deg, #202b3a 0%, #151d28 100%);
+}
+
+.movie-card-body {
+  padding: 16px;
+}
+
+.movie-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.movie-card-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.movie-rating {
+  color: #ffd15b;
+  white-space: nowrap;
+}
+
+.movie-overview {
+  margin: 12px 0 0;
+  color: var(--watch-text-soft);
+  line-height: 1.6;
+}
+
+.movie-comment {
+  margin: 12px 0 0;
+  font-style: italic;
+}
+
+.watch-link-danger {
+  display: inline-block;
+  margin-top: 14px;
+  color: #ff8f8f;
+  text-decoration: none;
+}
+
+.watch-link-danger:hover {
+  color: #ffb3b3;
+}
+
+.watch-empty-state {
+  margin-top: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--watch-border);
+  background: linear-gradient(145deg, #1e2836 0%, #141d28 100%);
+  box-shadow: var(--watch-shadow);
+}
+
+.watch-empty-state h2 {
+  margin: 0;
+}
+
+.watch-empty-state p {
+  margin: 10px 0 20px;
+  color: var(--watch-text-soft);
+}
+
+.watch-shell-form {
+  grid-template-columns: 1fr;
+}
+
+.watch-form-card {
+  margin-top: 20px;
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid var(--watch-border);
+  background: linear-gradient(145deg, #1e2a39 0%, #111925 100%);
+  box-shadow: var(--watch-shadow);
+}
+
+.watch-form-card .form-control,
+.watch-form-card .form-select {
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.watch-form-card label {
+  color: var(--watch-text);
+}
+
+.watch-form-card .form-control:focus,
+.watch-form-card .form-select:focus {
+  border-color: var(--watch-accent);
+  box-shadow: 0 0 0 0.2rem rgba(246, 94, 74, 0.25);
+}
+
+.watch-form-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.watch-button {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.watch-button:hover {
+  transform: translateY(-1px);
+}
+
+.watch-button-primary {
+  color: #fff;
+  background: var(--watch-accent);
+}
+
+.watch-button-primary:hover {
+  color: #fff;
+  background: var(--watch-accent-hover);
+}
+
+.watch-button-secondary {
+  color: var(--watch-text);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.watch-button-secondary:hover {
+  color: var(--watch-text);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.watch-button-danger {
+  color: #fff;
+  background: #b43939;
+}
+
+.watch-button-danger:hover {
+  color: #fff;
+  background: #d14848;
+}
+
+@keyframes fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .watch-shell {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .watch-sidebar {
+    position: static;
+  }
+
+  .watch-header-inline {
+    flex-direction: column;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+  }
+}

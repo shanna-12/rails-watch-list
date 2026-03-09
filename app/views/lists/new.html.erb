@@ -1,5 +1,17 @@
-<h1>Create a new list</h1>
-<%= simple_form_for [@list] do |f| %>
-  <%= f.input :name %>
-  <%= f.submit 'Add list ', class: "btn btn-success" %>
-<% end %>
+<div class="watch-shell watch-shell-form">
+  <main class="watch-main">
+    <header class="watch-header">
+      <h1>Create a New List</h1>
+      <p>Name your collection and start adding movies.</p>
+    </header>
+    <section class="watch-form-card">
+      <%= simple_form_for @list do |f| %>
+        <%= f.input :name, placeholder: "Drama, Sci-Fi, Weekend Picks..." %>
+        <div class="watch-form-actions">
+          <%= link_to "Back", lists_path, class: "watch-button watch-button-secondary" %>
+          <%= f.submit "Create List", class: "watch-button watch-button-primary" %>
+        </div>
+      <% end %>
+    </section>
+  </main>
+</div>

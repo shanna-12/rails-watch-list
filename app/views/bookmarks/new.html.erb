@@ -1,0 +1,18 @@
+<div class="watch-shell watch-shell-form">
+  <main class="watch-main">
+    <header class="watch-header">
+      <h1>Add a Movie</h1>
+      <p>Save a movie to <strong><%= @list.name %></strong> with your comment.</p>
+    </header>
+    <section class="watch-form-card">
+      <%= simple_form_for [@list, @bookmark] do |f| %>
+        <%= f.association :movie, prompt: "Select a movie", input_html: { data: { controller: "tom-select" } } %>
+        <%= f.input :comment, placeholder: "Why is this movie worth saving?" %>
+        <div class="watch-form-actions">
+          <%= link_to "Back", list_path(@list), class: "watch-button watch-button-secondary" %>
+          <%= f.submit "Save Movie", class: "watch-button watch-button-primary" %>
+        </div>
+      <% end %>
+    </section>
+  </main>
+</div>

@@ -1,12 +1,33 @@
-<h1>Save any kind of movies</h1>
-<h3>Classic</h3>
+<div class="watch-shell">
+  <aside class="watch-sidebar">
+    <div class="watch-brand">WatchList</div>
+    <p class="watch-sidebar-copy">Curate your favorite films with a cinematic dashboard.</p>
+    <div class="watch-sidebar-metrics">
+      <div>
+        <span class="metric-label">Lists</span>
+        <span class="metric-value"><%= @lists.size %></span>
+      </div>
+      <div>
+        <span class="metric-label">Movies Saved</span>
+        <span class="metric-value"><%= @lists.sum { |list| list.bookmarks.size } %></span>
+      </div>
+    </div>
+    <%= link_to "Create New List", new_list_path, class: "watch-button watch-button-primary" %>
+  </aside>
 
-<div>
-  <h3>My lists</h3>
-  <ul>
-    <% @lists.each do |list| %>
-      <li><%= link_to list.name, list_path(list), class: "text-decoration-none" %></li>
-    <% end %>
-  </ul>
-  <%= link_to "Create a movie list",new_list_path, class: "btn btn-success" %>
+  <main class="watch-main">
+    <header class="watch-header">
+      <h1>Your Movie Collections</h1>
+      <p>Build themed lists, save what matters, and keep your watch plan organized.</p>
+    </header>
+
+    <section class="watch-list-grid">
+      <% @lists.each do |list| %>
+        <%= link_to list_path(list), class: "watch-list-card" do %>
+          <span class="watch-list-card-name"><%= list.name %></span>
+          <span class="watch-list-card-count"><%= pluralize(list.bookmarks.size, "movie") %></span>
+        <% end %>
+      <% end %>
+    </section>
+  </main>
 </div>
